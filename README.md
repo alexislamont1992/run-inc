@@ -39,5 +39,5 @@ Files: `index.html`, `styles.css`, `app.js`, `config.js` (Supabase URL/key, race
 
 ## Notes
 - No login: anyone with the link can edit everything, so share the link only with the three of you.
-- Free Supabase projects pause after about a week with no activity. If that happens, open the Supabase dashboard and click **Restore**.
+- Free Supabase projects pause after about a week with no activity. The **Keep Supabase awake** GitHub Action reads the database every 3 days to prevent that. If the project pauses anyway, open the Supabase dashboard and click **Restore**.
 - To change names, update `RUNNERS` in `config.js` **and** the `check (runner in (...))` constraint in `schema.sql`.
