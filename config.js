@@ -7,5 +7,5 @@ window.RUN_CONFIG = {
   SUPABASE_ANON_KEY: "sb_publishable_6687VwsXtewR6WyfuJBOYQ_ZmZzcM5z",   // anon / publishable key
   RACE_DATE: "2027-05-02",
   RACE_NAME: "Half Marathon",
-  RUNNERS: ["Alexis", "Ryan", "Justin"],
+  RUNNERS: ["Alexis", "Ryan", "Justin", "Christo"],
 };

@@ -2,7 +2,8 @@
   'use strict';
 
   const CFG = window.RUN_CONFIG || {};
-  const RUNNERS = CFG.RUNNERS || ['Alexis', 'Ryan', 'Justin'];
+  const RUNNERS = CFG.RUNNERS || ['Alexis', 'Ryan', 'Justin', 'Christo'];
+  document.documentElement.style.setProperty('--cols', RUNNERS.length);
   const RACE_NAME = CFG.RACE_NAME || 'Half Marathon';
   const TYPES = ['Easy', 'Long', 'Tempo', 'Intervals', 'Recovery', 'Race', 'Cross-training', 'Rest'];
   const STATUSES = ['planned', 'done', 'swapped', 'missed'];

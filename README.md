@@ -1,6 +1,6 @@
 # Run Inc 🏃
 
-Shared half-marathon training log for Alexis, Ryan and Justin (race: **2 May 2027**).
+Shared half-marathon training log for Alexis, Ryan, Justin and Christo (race: **2 May 2027**).
 It's one static page on GitHub Pages, with Supabase as the shared database and live sync between phones.
 
 Files: `index.html`, `styles.css`, `app.js`, `config.js` (Supabase URL/key, race date, names) and `schema.sql`.
@@ -38,6 +38,6 @@ Files: `index.html`, `styles.css`, `app.js`, `config.js` (Supabase URL/key, race
 - If `config.js` is empty, the app runs in **Demo mode** and stores data only in that browser.
 
 ## Notes
-- No login: anyone with the link can edit everything, so share the link only with the three of you.
+- No login: anyone with the link can edit everything, so share the link only with the four of you.
 - Free Supabase projects pause after about a week with no activity. The **Keep Supabase awake** GitHub Action reads the database every 3 days to prevent that. If the project pauses anyway, open the Supabase dashboard and click **Restore**.
 - To change names, update `RUNNERS` in `config.js` **and** the `check (runner in (...))` constraint in `schema.sql`.

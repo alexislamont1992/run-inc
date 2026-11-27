@@ -3,7 +3,7 @@
 
 create table if not exists public.runs (
   id                  uuid primary key default gen_random_uuid(),
-  runner              text not null check (runner in ('Alexis', 'Ryan', 'Justin')),
+  runner              text not null check (runner in ('Alexis', 'Ryan', 'Justin', 'Christo')),
   run_date            date not null,
   type                text not null default 'Easy'
                       check (type in ('Easy','Long','Tempo','Intervals','Recovery','Race','Cross-training','Rest')),
@@ -36,6 +36,11 @@ drop trigger if exists runs_touch_updated_at on public.runs;
 create trigger runs_touch_updated_at
   before update on public.runs
   for each row execute function public.runs_touch_updated_at();
+
+-- Keep the runner list in sync on an existing table (create table above won't change it).
+alter table public.runs drop constraint if exists runs_runner_check;
+alter table public.runs add constraint runs_runner_check
+  check (runner in ('Alexis', 'Ryan', 'Justin', 'Christo'));
 
 -- Row Level Security: no login, anyone with the anon key may read/write runs.
 alter table public.runs enable row level security;

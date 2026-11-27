@@ -32,6 +32,7 @@
   --r0: #f58a73;
   --r1: #5aa9e6;
   --r2: #4cc59a;
+  --r3: #e0a93b;
 
   --radius: 14px;
   color-scheme: light;
@@ -81,6 +82,7 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .r0 { --rc: var(--r0); }
 .r1 { --rc: var(--r1); }
 .r2 { --rc: var(--r2); }
+.r3 { --rc: var(--r3); }
 
 /* ---------- Header ---------- */
 .top {
@@ -122,7 +124,7 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 }
 .weeklabel input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
 
-.colheads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding-bottom: 8px; }
+.colheads { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 6px; padding-bottom: 8px; }
 .colhead { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
 .colhead .name {
   font-weight: 700; font-size: 14px; color: #fff; background: var(--rc);
@@ -142,7 +144,7 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .day.is-today + .day { border-top-color: transparent; }
 .dayhead { margin: 0 0 5px; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; color: var(--muted); }
 .day.is-today .dayhead { color: var(--today-ink); }
-.cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.cells { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 6px; }
 .cell { display: flex; flex-direction: column; gap: 5px; min-width: 0; min-height: 34px; }
 .add {
   border: 0; background: color-mix(in srgb, var(--rc) 9%, transparent); color: color-mix(in srgb, var(--rc) 75%, var(--muted));
@@ -186,7 +188,7 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 /* ---------- Totals ---------- */
 .totals {
   position: sticky; bottom: 0; z-index: 9;
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+  display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 6px;
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   padding: 8px 10px calc(env(safe-area-inset-bottom) + 8px);
